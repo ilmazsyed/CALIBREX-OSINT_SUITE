@@ -51,7 +51,7 @@ const Header: React.FC<HeaderProps> = ({ onToggleSidebar, threatLevel = 1, alert
                 <CalibrexLogo size={32} /> {/* Using the shared component */}
                 <div className="hidden min-[420px]:flex flex-col">
                     <span className="cx-wordmark text-base text-white leading-none">CALI<span className="brex">BREX</span></span>
-                    <span className="text-[8px] text-calibrex-teal font-black tracking-widest uppercase mt-0.5">OSINT STUDIO</span>
+                    <span className="text-[8px] text-calibrex-teal font-black tracking-wider uppercase mt-0.5 whitespace-nowrap">INTELLIGENCE STUDIO</span>
                 </div>
            </div>
            

@@ -83,7 +83,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, onNavigate, isOffline, o
             </div>
             <div>
                 <h1 className="cx-wordmark text-2xl text-white leading-none">CALI<span className="brex">BREX</span></h1>
-                <p className="text-[10px] text-calibrex-teal font-bold tracking-[0.2em] mt-1.5">OSINT STUDIO</p>
+                <p className="text-[10px] text-calibrex-teal font-bold tracking-[0.12em] mt-1.5 whitespace-nowrap">INTELLIGENCE STUDIO</p>
             </div>
         </div>
       </div>

@@ -19,7 +19,7 @@ function compileCaseReport(c:any) {
   const lines:string[]=[
     '# '+(esc(c.title)||'Untitled Investigation'),
     '',
-    '**CALIBREX OSINT STUDIO** · INVESTIGATION REPORT',
+    '**CALIBREX INTELLIGENCE STUDIO** · INVESTIGATION REPORT',
     '',
     '| Report metadata | Value |',
     '|---|---|',
@@ -113,7 +113,7 @@ function compileCaseReport(c:any) {
     evidence.length?evidence.map((e,i)=>'['+(i+1)+'] '+(esc(e.source)||'Unspecified source')+' — '+(esc(e.title)||'Untitled')+' — '+(esc(e.url)||'No URL')+' — Evidence ID: '+esc(e.id)).join('\n'):'No source references recorded.',
     '',
     '---',
-    '**CALIBREX OSINT STUDIO** · Generated from the investigation record.',
+    '**CALIBREX INTELLIGENCE STUDIO** · Generated from the investigation record.',
     'Classification: '+esc(c.classification||'CONFIDENTIAL')+' · Handle in accordance with your organisation’s information-handling policy.'
   ];
   return lines.join('\n');
@@ -181,7 +181,7 @@ const InvestigationReportPanel:React.FC<Props>=({investigation,workspaceId})=>{
    if(!w){setMessage('Popup blocked. Allow popups to create the PDF print view.');return;}
    const safe=content.split('\\n').map(line=>line.replace(/[&<>]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]||ch)).replace(/\\*\\*(.*?)\\*\\*/g,'<strong>$1</strong>'));
    const body=safe.map(line=>line.startsWith('# ') ? '<h1>'+line.slice(2)+'</h1>' : line.startsWith('## ') ? '<h2>'+line.slice(3)+'</h2>' : line.startsWith('### ') ? '<h3>'+line.slice(4)+'</h3>' : line.startsWith('> ') ? '<blockquote>'+line.slice(2)+'</blockquote>' : line.startsWith('- ') ? '<p class="bullet">• '+line.slice(2)+'</p>' : /^\\d+\\. /.test(line) ? '<p class="bullet">'+line+'</p>' : /^\\|[-| ]+\\|$/.test(line) ? '' : line.startsWith('|') ? '<p class="meta">'+line.replace(/^\\||\\|$/g,'').split('|').join('　·　')+'</p>' : line==='---' ? '<hr>' : line.trim() ? '<p>'+line+'</p>' : '').join('');
-   w.document.write('<!doctype html><html><head><title>Calibrex Investigation Report</title><style>@page{size:A4;margin:20mm}body{font:10.5pt/1.6 Arial,sans-serif;color:#17212b}header{border-bottom:4px solid #bd8a35;padding-bottom:12px;margin-bottom:24px}header strong{letter-spacing:.18em;color:#152c40}h1{font-size:23pt;margin:0 0 18px;color:#152c40}h2{font-size:15pt;margin:24px 0 8px;border-bottom:1px solid #d6dce1;padding-bottom:5px;color:#152c40;page-break-after:avoid}h3{font-size:11pt;margin:15px 0 4px;page-break-after:avoid}p{margin:4px 0 8px;overflow-wrap:anywhere}.bullet{padding-left:12px}.meta{font-size:9pt;color:#425466}blockquote{border-left:3px solid #bd8a35;padding:8px 12px;background:#f5f3ee;margin:12px 0}hr{border:0;border-top:1px solid #ccd2d8;margin:20px 0}footer{margin-top:30px;border-top:1px solid #ccc;padding-top:8px;font-size:8pt;color:#65717c}</style></head><body><header><strong>CALIBREX</strong><div>OSINT STUDIO · INVESTIGATION REPORT</div></header>'+body+'<footer>CALIBREX OSINT STUDIO · Generated investigation report</footer><script>window.onload=()=>window.print()<\\/script></body></html>');
+   w.document.write('<!doctype html><html><head><title>Calibrex Investigation Report</title><style>@page{size:A4;margin:20mm}body{font:10.5pt/1.6 Arial,sans-serif;color:#17212b}header{border-bottom:4px solid #bd8a35;padding-bottom:12px;margin-bottom:24px}header strong{letter-spacing:.18em;color:#152c40}h1{font-size:23pt;margin:0 0 18px;color:#152c40}h2{font-size:15pt;margin:24px 0 8px;border-bottom:1px solid #d6dce1;padding-bottom:5px;color:#152c40;page-break-after:avoid}h3{font-size:11pt;margin:15px 0 4px;page-break-after:avoid}p{margin:4px 0 8px;overflow-wrap:anywhere}.bullet{padding-left:12px}.meta{font-size:9pt;color:#425466}blockquote{border-left:3px solid #bd8a35;padding:8px 12px;background:#f5f3ee;margin:12px 0}hr{border:0;border-top:1px solid #ccd2d8;margin:20px 0}footer{margin-top:30px;border-top:1px solid #ccc;padding-top:8px;font-size:8pt;color:#65717c}</style></head><body><header><strong>CALIBREX</strong><div>INTELLIGENCE STUDIO · INVESTIGATION REPORT</div></header>'+body+'<footer>CALIBREX INTELLIGENCE STUDIO · Generated investigation report</footer><script>window.onload=()=>window.print()<\\/script></body></html>');
    w.document.close();
  };
  return <section className="rounded-xl border border-calibrex-gold/30 bg-black/25 p-4 sm:p-5 space-y-4">

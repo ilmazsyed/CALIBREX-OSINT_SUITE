@@ -144,7 +144,7 @@ export async function nativeWebSearch(conn, query) {
       // OpenRouter: the :online suffix enables web search for any model.
       const model = /:online$/.test(conn.model) ? conn.model : `${conn.model}:online`;
       const data = await jsonFetch('https://openrouter.ai/api/v1/chat/completions', {
-        method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': process.env.PUBLIC_URL || 'https://calibrex.onrender.com', 'X-Title': 'Calibrex OSINT Studio' },
+        method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', 'HTTP-Referer': process.env.PUBLIC_URL || 'https://calibrex.onrender.com', 'X-Title': 'Calibrex Intelligence Studio' },
         body: JSON.stringify({ model, messages: [{ role: 'user', content: q }], max_tokens: 1500 }),
       });
       return { summary: String(data.choices?.[0]?.message?.content || '(no results)').trim(), provider: 'openrouter' };
@@ -185,7 +185,7 @@ function pushToolResultsAnthropic(history, results) {
 async function turnOpenAILike(conn, key, history, tools) {
   const url = conn.provider === 'openrouter' ? 'https://openrouter.ai/api/v1/chat/completions' : 'https://api.openai.com/v1/chat/completions';
   const headers = { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' };
-  if (conn.provider === 'openrouter') { headers['HTTP-Referer'] = process.env.PUBLIC_URL || 'https://calibrex.onrender.com'; headers['X-Title'] = 'Calibrex OSINT Studio'; }
+  if (conn.provider === 'openrouter') { headers['HTTP-Referer'] = process.env.PUBLIC_URL || 'https://calibrex.onrender.com'; headers['X-Title'] = 'Calibrex Intelligence Studio'; }
   const body = { model: conn.model, messages: history, tools: tools.map(t => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.schema } })), tool_choice: 'auto' };
   const data = await jsonFetch(url, { method: 'POST', headers, body: JSON.stringify(body) });
   const msg = data.choices?.[0]?.message || {};

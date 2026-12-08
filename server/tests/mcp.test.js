@@ -147,7 +147,7 @@ test('MCP OAuth discovery, PKCE exchange, refresh rotation and authenticated too
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26' } }),
   });
   assert.equal(init.status, 200);
-  assert.equal((await init.json()).result.serverInfo.name, 'Calibrex OSINT Studio');
+  assert.equal((await init.json()).result.serverInfo.name, 'Calibrex Intelligence Studio');
 
   const listResponse = await fetch(origin + '/api/mcp', {
     method: 'POST',

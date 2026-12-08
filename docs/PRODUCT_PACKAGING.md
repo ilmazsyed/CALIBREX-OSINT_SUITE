@@ -1,4 +1,4 @@
-# Calibrex OSINT Studio — Product Packaging
+# Calibrex Intelligence Studio — Product Packaging
 
 This packaging is a proposed commercial structure. Prices must be validated against operating cost, AI consumption, support burden and customer willingness to pay before publication.
 

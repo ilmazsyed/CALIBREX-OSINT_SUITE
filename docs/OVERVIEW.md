@@ -1,11 +1,11 @@
-# Calibrex OSINT Studio — Overview
+# Calibrex Intelligence Studio — Overview
 
 *A one-page summary for customers and stakeholders.*
 *Shareable web version: see the Getting Started link in the app (Platform Info).*
 
 ## What it is
 
-Calibrex OSINT Studio is a private, login-gated web platform for open-source
+Calibrex Intelligence Studio is a private, login-gated web platform for open-source
 intelligence. It pulls live, public information from the web every five
 minutes, scores it into a single risk picture across every monitor, maps it,
 and gives analysts the tools to dig in, confirm, and write it up. Real sources

@@ -13,7 +13,7 @@ export interface Block { type: BlockType; key?: string }
 export interface ReportTemplate {
   id: string;
   name: string;            // e.g. "Intelligence Brief"
-  kicker: string;          // top band, e.g. "OSINT STUDIO · CALIBREX ATLAS"
+  kicker: string;          // top band, e.g. "INTELLIGENCE STUDIO · CALIBREX ATLAS"
   blurb: string;           // one-line description for the picker
   tag?: { label: string; placeholder: string };   // the "· MARITIME" style tag after the title
   meta: MetaField[];
@@ -57,7 +57,7 @@ export const TEMPLATES: ReportTemplate[] = [
   {
     id: 'intel-brief',
     name: 'Intelligence Brief',
-    kicker: 'OSINT STUDIO · CALIBREX ATLAS',
+    kicker: 'INTELLIGENCE STUDIO · CALIBREX ATLAS',
     blurb: 'Time-boxed situational brief with a timeline and assessment.',
     tag: { label: 'Desk / topic', placeholder: 'MARITIME' },
     meta: [
@@ -118,7 +118,7 @@ export const TEMPLATES: ReportTemplate[] = [
   {
     id: 'supplier',
     name: 'Supplier Assessment',
-    kicker: 'OSINT STUDIO',
+    kicker: 'INTELLIGENCE STUDIO',
     blurb: 'Due-diligence check: red flags, what checks out, evidence table.',
     tag: { label: 'Type', placeholder: 'DUE DILIGENCE' },
     meta: [
@@ -167,7 +167,7 @@ export const TEMPLATES: ReportTemplate[] = [
       { key: 'handoffs', title: 'Hand-offs · every one recorded', addLabel: 'Add hand-off', cols: [
         { key: 'step', label: 'Step' }, { key: 'owner', label: 'Owner' }, { key: 'note', label: 'Note / time' },
       ] },
-      { key: 'sourceChecks', title: 'Source checks', note: 'OSINT Studio starter, included with NRCS', addLabel: 'Add check', cols: [
+      { key: 'sourceChecks', title: 'Source checks', note: 'Intelligence Studio starter, included with NRCS', addLabel: 'Add check', cols: [
         { key: 'source', label: 'Source' }, { key: 'claim', label: 'Claim' },
         { key: 'status', label: 'Status', kind: 'status', options: ST_NEWSCHECK },
       ] },

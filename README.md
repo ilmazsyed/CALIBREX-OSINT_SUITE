@@ -1,4 +1,4 @@
-# Calibrex OSINT Studio
+# Calibrex Intelligence Studio
 
 A live open-source intelligence web app: threat map, intelligence wires,
 news research with corroboration checks, report building, dispatch, and
