@@ -1,4 +1,4 @@
-// Calibrex OSINT Studio server: accounts, admin controls, live feeds API,
+// Calibrex Intelligence Studio server: accounts, admin controls, live feeds API,
 // and the built web client. Deploys to Render (see render.yaml).
 import express from 'express';
 import compression from 'compression';
@@ -3146,6 +3146,6 @@ setInterval(()=>runInvestigationMonitoring().catch(e=>console.error('[case-monit
 setTimeout(()=>runInvestigationMonitoring().catch(e=>console.error('[case-monitor]',e.message)),120*1000).unref();
 setTimeout(()=>captureSpecialistFeedsForMonitoredUsers().catch(e=>console.error('[specialist-monitor]',e.message)),90*1000).unref();
 
-app.listen(PORT, () => console.log(`Calibrex OSINT Studio listening on :${PORT}`));
+app.listen(PORT, () => console.log(`Calibrex Intelligence Studio listening on :${PORT}`));
 
 export default app;

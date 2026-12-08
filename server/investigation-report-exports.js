@@ -26,7 +26,7 @@ export function buildInvestigationReportJson({ report, investigationId, caseRevi
   return {
     schema: 'https://calibrex.org/schemas/investigation-report/v1',
     schemaVersion: 1,
-    product: 'Calibrex OSINT Studio',
+    product: 'Calibrex Intelligence Studio',
     report: {
       id: report.id || null,
       title: esc(report.title || 'Investigation report'),

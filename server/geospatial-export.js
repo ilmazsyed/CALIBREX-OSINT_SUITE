@@ -44,7 +44,7 @@ export function buildInvestigationGeoJson(investigation = {}, generatedAt = new 
   return {
     type: 'FeatureCollection',
     name: String(investigation.title || 'Calibrex investigation').slice(0,160),
-    description: 'Calibrex OSINT Studio investigation geospatial evidence export.',
+    description: 'Calibrex Intelligence Studio investigation geospatial evidence export.',
     metadata: {
       investigationId: String(investigation.id || ''),
       caseRevision: Number(investigation.revision) || 1,

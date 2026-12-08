@@ -185,7 +185,7 @@ const Cases: React.FC<{ onInvestigate: (q: string) => void }> = ({ onInvestigate
       const classification = st?.classification || 'CONFIDENTIAL';
       const now = new Date();
       const lines: string[] = [
-        'CALIBREX OSINT STUDIO — EVIDENCE REPORT',
+        'CALIBREX INTELLIGENCE STUDIO — EVIDENCE REPORT',
         `CLASSIFICATION: ${classification}`,
         `CASE: ${open.name}`,
         `CASE OPENED: ${new Date(open.createdAt).toISOString()}`,
@@ -218,7 +218,7 @@ const Cases: React.FC<{ onInvestigate: (q: string) => void }> = ({ onInvestigate
       }
       const caseHash = await sha256Hex(hashes.join(''));
       lines.push('CHAIN OF CUSTODY', `Case integrity hash (SHA-256 of all item hashes): ${caseHash}`, '',
-        'END OF REPORT — Calibrex OSINT Studio');
+        'END OF REPORT — Calibrex Intelligence Studio');
       const body = lines.join('\n');
       await saveFile(`${open.name.replace(/[^\w]+/g, '_').slice(0, 50)}_EVIDENCE_${classification}.txt`, body);
     } finally { setBuilding(false); }

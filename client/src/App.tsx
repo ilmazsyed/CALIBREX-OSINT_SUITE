@@ -387,14 +387,14 @@ const App: React.FC = () => {
 
   const shareThreat = useCallback((title: string) => {
     const t = globalThreats.find(x => x.title === title);
-    const text = `CALIBREX OSINT ALERT: ${title}${t?.location ? ` (${t.location})` : ''}${t ? ` [${t.severity}]` : ''}${t?.description ? `\n${t.description}` : ''}${t?.sources?.length ? `\nSources:\n${t.sources.slice(0, 3).map(x => `- ${x.source}: ${x.url}`).join('\n')}` : ''}`;
+    const text = `CALIBREX INTELLIGENCE ALERT: ${title}${t?.location ? ` (${t.location})` : ''}${t ? ` [${t.severity}]` : ''}${t?.description ? `\n${t.description}` : ''}${t?.sources?.length ? `\nSources:\n${t.sources.slice(0, 3).map(x => `- ${x.source}: ${x.url}`).join('\n')}` : ''}`;
     copyText(text).then(ok => setToastMessage(ok ? `Alert copied for sharing: ${title}` : `${title}: copy blocked by the browser`));
   }, [globalThreats]);
 
   const handleDownloadFile = useCallback(async (item: ReportHistoryItem) => {
     if (!item.content) return;
     const st = localPref<any>('settings', null);
-    await saveFile(`${item.title.replace(/\s+/g, '_')}_CALIBREX.txt`, `CALIBREX OSINT STUDIO\nCLASSIFICATION: ${st?.classification || 'CONFIDENTIAL'}\nTITLE: ${item.title}\nDATE: ${item.date}\nPREPARED BY: ${st?.role || 'Intelligence Analyst'}\n\n${plainText(item.content)}`);
+    await saveFile(`${item.title.replace(/\s+/g, '_')}_CALIBREX.txt`, `CALIBREX INTELLIGENCE STUDIO\nCLASSIFICATION: ${st?.classification || 'CONFIDENTIAL'}\nTITLE: ${item.title}\nDATE: ${item.date}\nPREPARED BY: ${st?.role || 'Intelligence Analyst'}\n\n${plainText(item.content)}`);
   }, []);
 
   const openReportModal = useCallback((threatName: string) => {

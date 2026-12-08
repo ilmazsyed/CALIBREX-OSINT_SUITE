@@ -227,7 +227,7 @@ const ThreatWireView: React.FC<ThreatWireViewProps> = ({ threat, onBack, onGener
       </div>
 
       <div className="mt-12 sm:mt-16 pt-6 sm:pt-8 border-t border-white/5 flex flex-col items-center gap-2 opacity-40 text-center">
-        <div className="text-[10px] font-black text-calibrex-gold uppercase tracking-[0.5em]">Calibrex OSINT Studio</div>
+        <div className="text-[10px] font-black text-calibrex-gold uppercase tracking-[0.5em]">Calibrex Intelligence Studio</div>
         <p className="text-[9px] font-mono">Assessed {threat.assessedAt ? new Date(threat.assessedAt).toLocaleString() : 'live'} from open sources. © Ilmaz Syed 2025.</p>
       </div>
     </div>

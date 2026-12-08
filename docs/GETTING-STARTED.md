@@ -2,7 +2,7 @@
 
 *A getting-started guide for new users.*
 
-Calibrex OSINT Studio watches world events from public sources and helps you
+Calibrex Intelligence Studio watches world events from public sources and helps you
 verify and report them. This takes you from your first sign-in to your first
 dispatch — no prior training needed.
 

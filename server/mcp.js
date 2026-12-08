@@ -360,7 +360,7 @@ export function createMcpRouter({store, searchNews, corroborate, readArticle, sn
    const send=(result)=>res.set('Cache-Control','no-store').type('application/json').status(200).send(JSON.stringify(result));
    if(!body||body.jsonrpc!=='2.0'||typeof body.method!=='string')return res.status(400).json({error:'invalid_jsonrpc'});
    if(body.method==='notifications/initialized'||body.method.startsWith('notifications/'))return res.status(202).end();
-   if(body.method==='initialize')return send({jsonrpc:'2.0',id,result:{protocolVersion:body.params?.protocolVersion||'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'Calibrex OSINT Studio',version:'1.0.0'}}});
+   if(body.method==='initialize')return send({jsonrpc:'2.0',id,result:{protocolVersion:body.params?.protocolVersion||'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'Calibrex Intelligence Studio',version:'1.0.0'}}});
    if(body.method==='ping')return send({jsonrpc:'2.0',id,result:{}});
    if(body.method==='tools/list')return send({jsonrpc:'2.0',id,result:{tools:Object.values(tools).map(({name,description,inputSchema})=>({name,description,inputSchema}))}});
    if(body.method==='tools/call'){

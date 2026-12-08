@@ -144,7 +144,7 @@ const ReportGenerator: React.FC<ReportGeneratorProps> = ({ pinnedNodes, onRemove
 
   const brand = () => {
     const st = localPref<any>('settings', null);
-    return `CALIBREX OSINT STUDIO\nCLASSIFICATION: ${st?.classification || 'CONFIDENTIAL'}\nPREPARED BY: ${st?.role || 'Intelligence Analyst'}\n\n`;
+    return `CALIBREX INTELLIGENCE STUDIO\nCLASSIFICATION: ${st?.classification || 'CONFIDENTIAL'}\nPREPARED BY: ${st?.role || 'Intelligence Analyst'}\n\n`;
   };
 
   const handleDownloadTxt = useCallback(async () => {

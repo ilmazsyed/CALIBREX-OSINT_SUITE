@@ -34,7 +34,7 @@ const LaunchPage: React.FC<LaunchPageProps> = ({ onFinish }) => {
       </div>
 
       <h1 className="cx-brand-in cx-wordmark text-3xl sm:text-4xl text-white mb-2" style={{ letterSpacing: '0.3em', paddingLeft: '0.3em' }}>CALI<span className="brex">BREX</span></h1>
-      <p className="text-[10px] text-calibrex-teal font-black tracking-[0.35em] uppercase cx-fade" style={{ animationDelay: '0.7s' }}>OSINT Studio Terminal</p>
+      <p className="text-[10px] text-calibrex-teal font-black tracking-[0.35em] uppercase cx-fade" style={{ animationDelay: '0.7s' }}>Intelligence Studio Terminal</p>
 
       {/* progress bar */}
       <div className="mt-9 h-[3px] w-44 rounded-full bg-white/10 overflow-hidden">

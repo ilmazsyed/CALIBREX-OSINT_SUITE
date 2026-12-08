@@ -10,7 +10,7 @@ const Footer: React.FC = () => (
           <path d="M48 48 A 22 22 0 1 1 48 16" stroke="#2a8a9a" strokeWidth="6" strokeLinecap="round" />
         </svg>
         <span className="cx-wordmark text-[11px] tracking-[0.12em] text-white/80">
-          CALI<span className="brex">BREX</span> <span className="text-calibrex-teal/80">OSINT STUDIO</span>
+          CALI<span className="brex">BREX</span> <span className="text-calibrex-teal/80">INTELLIGENCE STUDIO</span>
         </span>
       </div>
       <div className="flex items-center gap-2 text-[10px] font-medium text-white/30 tracking-wide">

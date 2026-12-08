@@ -96,7 +96,7 @@ export function renderInvestigationPdf({title='Investigation Report',content='',
  for(let i=0;i<pages.length;i++){
   let stream='';stream+='q 0.07 0.16 0.25 rg 0 0 '+PAGE_W+' 8 re f Q\n';
   stream+='BT /F2 10 Tf 0.07 0.16 0.25 rg '+LEFT+' '+(PAGE_H-34)+' Td (CALIBREX) Tj ET\n';
-  stream+='BT /F1 7 Tf 0.42 0.45 0.48 rg '+(LEFT+74)+' '+(PAGE_H-34)+' Td (OSINT STUDIO  |  INVESTIGATION REPORT) Tj ET\n';
+  stream+='BT /F1 7 Tf 0.42 0.45 0.48 rg '+(LEFT+74)+' '+(PAGE_H-34)+' Td (INTELLIGENCE STUDIO  |  INVESTIGATION REPORT) Tj ET\n';
   stream+='q 0.72 0.53 0.20 RG 1.5 w '+LEFT+' '+(PAGE_H-43)+' m '+(PAGE_W-RIGHT)+' '+(PAGE_H-43)+' l S Q\n';
   for(const item of pages[i]){
    if(item.kind==='rule'){stream+='q 0.72 0.53 0.20 RG 0.6 w '+LEFT+' '+item.y+' m '+(PAGE_W-RIGHT)+' '+item.y+' l S Q\n';continue;}

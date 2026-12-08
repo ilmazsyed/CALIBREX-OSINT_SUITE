@@ -72,7 +72,7 @@ const AuthGate: React.FC<AuthGateProps> = ({ blockedUser, providerContact, onAut
         <CalibrexLogo size={120} className="mb-8" />
         <div className="text-center">
           <h1 className="cx-wordmark text-4xl text-white tracking-[0.3em] mb-2 animate-pulse">CALI<span className="brex">BREX</span></h1>
-          <p className="text-[10px] text-calibrex-teal font-black tracking-[0.3em] uppercase">OSINT Studio Terminal</p>
+          <p className="text-[10px] text-calibrex-teal font-black tracking-[0.3em] uppercase">Intelligence Studio Terminal</p>
         </div>
         <div className="w-64 mt-8">
           <div className="text-[9px] font-mono text-calibrex-teal/60 uppercase mb-2 h-4">{bootLogs[bootStep]}</div>
@@ -95,7 +95,7 @@ const AuthGate: React.FC<AuthGateProps> = ({ blockedUser, providerContact, onAut
           <h2 className="text-xl font-black text-white uppercase mb-2">{suspended ? 'Suspended by Calibrex' : 'Awaiting Activation'}</h2>
           <p className="text-[11px] text-calibrex-muted uppercase tracking-widest mt-2 leading-relaxed">
             {suspended
-              ? 'Your Calibrex OSINT Studio account is paused. Contact your provider for re-access.'
+              ? 'Your Calibrex Intelligence Studio account is paused. Contact your provider for re-access.'
               : `Thanks, ${blockedUser.name || 'operator'}. Your account is registered and will be activated by your provider. Contact them to complete access.`}
           </p>
           {providerContact && <p className="mt-5 text-sm font-bold text-calibrex-gold break-words select-text">{providerContact}</p>}
