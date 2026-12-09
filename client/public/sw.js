@@ -2,8 +2,8 @@
    Strategy: network-first for navigations and index (always get fresh app after
    a deploy, fall back to cache offline); cache-first for hashed static assets;
    API requests are never cached. */
-const CACHE = 'calibrex-v30';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'calibrex-v31';  // bump when the app's icons or name change, so installed apps fetch the new ones
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png?v=2', '/icons/icon-512.png?v=2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}).then(() => self.skipWaiting()));
