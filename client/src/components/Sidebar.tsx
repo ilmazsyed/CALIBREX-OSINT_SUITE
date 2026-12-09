@@ -108,8 +108,9 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, onNavigate, isOffline, o
           if (!items.length) return null;
           return (
           <div key={section.label} className={si > 0 ? 'mt-5' : ''}>
-            <div className="px-4 mb-2 text-[10px] font-black text-calibrex-muted opacity-40 uppercase tracking-[0.2em]">
-              {section.label}
+            <div className="px-4 mb-2 flex items-center gap-2 text-[10px] font-black text-calibrex-muted uppercase tracking-[0.2em]">
+              {section.label === 'Atlas' && <img src="/icons/atlas.svg" alt="" width={16} height={16} className="rounded-[4px]" />}
+              <span className="opacity-40">{section.label}</span>
             </div>
             {items.map((item) => (
               <div

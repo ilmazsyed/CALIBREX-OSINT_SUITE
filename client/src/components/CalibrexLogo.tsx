@@ -1,31 +1,24 @@
 
-import React from 'react';
+import React, { useId } from 'react';
 
 interface CalibrexLogoProps {
   size?: number;
   className?: string;
-  isOffline?: boolean; // Added for potential future dynamic styling
+  isOffline?: boolean; // turns the icon red while the app is offline
 }
 
-const CalibrexLogo: React.FC<CalibrexLogoProps> = ({ size = 64, className = "", isOffline = false }) => (
-  <div className={`relative ${className}`} style={{ width: size, height: size }}>
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full drop-shadow-[0_0_15px_rgba(42,138,154,0.5)]">
-      <path d="M16 28 L24 38 L32 24 L40 38 L48 28" stroke="#e9bd78" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="16" cy="28" r="1.5" fill="#e9bd78" />
-      <circle cx="32" cy="24" r="1.5" fill="#e9bd78" />
-      <circle cx="48" cy="28" r="1.5" fill="#e9bd78" />
-      <path d="M48 48 A 22 22 0 1 1 48 16" stroke={isOffline ? "#ff4444" : "#2a8a9a"} strokeWidth="5" strokeLinecap="round" className="animate-[dash_2s_ease-in-out_infinite]" />
-      <circle cx="48" cy="16" r="2.5" fill="white" />
-      <circle cx="48" cy="48" r="2.5" fill="white" />
-    </svg>
-    <style>{`
-      @keyframes dash {
-        0% { stroke-dasharray: 1, 150; stroke-dashoffset: 0; }
-        50% { stroke-dasharray: 90, 150; stroke-dashoffset: -35; }
-        100% { stroke-dasharray: 90, 150; stroke-dashoffset: -124; }
-      }
-    `}</style>
-  </div>
-);
+// The Calibrex Intelligence Studio logo: the Calibrex C with three linked points, for
+// connecting the evidence. Drawn by tools/logos.py in the Calibrex website repository.
+const CalibrexLogo: React.FC<CalibrexLogoProps> = ({ size = 64, className = "", isOffline = false }) => {
+  const id = useId().replace(/:/g, '');
+  const gid = `cx-is-g-${id}`, sid = `cx-is-s-${id}`;
+  return (
+    <div className={`relative ${className}`} style={{ width: size, height: size }}>
+      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" className="w-full h-full drop-shadow-[0_0_15px_rgba(91,141,239,0.45)]" role="img" aria-label="Calibrex Intelligence Studio">
+        <defs><linearGradient id={gid} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={isOffline ? "#f87171" : "#5b8def"}/><stop offset="1" stopColor={isOffline ? "#7f1d1d" : "#1e3a8a"}/></linearGradient><radialGradient id={sid} cx=".25" cy=".15" r=".9"><stop offset="0" stopColor="#fff" stopOpacity=".22"/><stop offset=".6" stopColor="#fff" stopOpacity="0"/></radialGradient></defs><rect width="512" height="512" rx="120" fill={`url(#${gid})`}/><rect width="512" height="512" rx="120" fill={`url(#${sid})`}/><path d="M330 168a118 118 0 1 0 0 176" fill="none" stroke="#fff" strokeWidth="56" strokeLinecap="round"/><path d="M222 214 L298 256 L222 298 Z" fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="14" opacity=".9"/><circle cx="222" cy="214" r="21" fill="#fff"/><circle cx="222" cy="298" r="21" fill="#fff"/><circle cx="298" cy="256" r="27" fill="#fff"/><path d="M298 256 L392 256" fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="14" opacity=".9"/><circle cx="392" cy="256" r="17" fill="#fff"/>
+      </svg>
+    </div>
+  );
+};
 
 export default CalibrexLogo;
